@@ -28,20 +28,20 @@ repositories {
 
 dependencies {
     // JDA, Chewutils
-    amber 'net.dv8tion:JDA:6.1.1'
+    amber 'net.dv8tion:JDA:6.2.0'
     amber 'pw.chew:jda-chewtils:2.1'
 
     // Personal libraries
     implementation 'enterprises.iwakura:amber-core:1.0.4'
-    amber 'enterprises.iwakura:jda-interactables:2.1.2'
+    amber 'enterprises.iwakura:jda-interactables:2.2.0'
     amber 'enterprises.iwakura:ganyu:1.1.1'
     amber 'enterprises.iwakura:keqing-core:1.1.1'
     amber 'enterprises.iwakura:keqing-gson:1.1.1'
     amber 'enterprises.iwakura:keqing-snakeyaml:1.1.1'
-    amber 'enterprises.iwakura:sigewine-core:2.3.1'
-    amber 'enterprises.iwakura:sigewine-aop:2.3.1'
-    amber 'enterprises.iwakura:sigewine-aop-sentry:2.3.1'
-    amber 'enterprises.iwakura:irminsul:0.2.0'
+    amber 'enterprises.iwakura:sigewine-core:2.4.0'
+    amber 'enterprises.iwakura:sigewine-aop:2.4.0'
+    amber 'enterprises.iwakura:sigewine-aop-sentry:2.4.0'
+    amber 'enterprises.iwakura:irminsul:0.2.1'
     amber 'enterprises.iwakura:jean-core:1.1.1'
     amber 'enterprises.iwakura:jean-gson:1.1.1'
     amber 'enterprises.iwakura:jean-snakeyaml:1.1.1'
