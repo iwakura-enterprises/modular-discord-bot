@@ -28,24 +28,27 @@ repositories {
 
 dependencies {
     // JDA, Chewutils
-    amber 'net.dv8tion:JDA:6.2.0'
+    amber 'net.dv8tion:JDA:6.4.1'
     amber 'pw.chew:jda-chewtils:2.1'
 
+    // Kokotlin
+    amber 'org.jetbrains.kotlin:kotlin-reflect:2.2.21'
+
     // Personal libraries
-    implementation 'enterprises.iwakura:amber-core:1.0.4'
+    implementation 'enterprises.iwakura:amber-core:1.0.11'
     amber 'enterprises.iwakura:jda-interactables:2.2.0'
     amber 'enterprises.iwakura:ganyu:1.1.1'
     amber 'enterprises.iwakura:keqing-core:1.1.1'
     amber 'enterprises.iwakura:keqing-gson:1.1.1'
     amber 'enterprises.iwakura:keqing-snakeyaml:1.1.1'
-    amber 'enterprises.iwakura:sigewine-core:2.4.0'
-    amber 'enterprises.iwakura:sigewine-aop:2.4.0'
-    amber 'enterprises.iwakura:sigewine-aop-sentry:2.4.0'
-    amber 'enterprises.iwakura:irminsul:0.2.1'
+    amber 'enterprises.iwakura:sigewine-core:2.4.1'
+    amber 'enterprises.iwakura:sigewine-aop:2.4.1'
+    amber 'enterprises.iwakura:sigewine-aop-sentry:2.4.1'
     amber 'enterprises.iwakura:jean-core:1.1.1'
     amber 'enterprises.iwakura:jean-gson:1.1.1'
     amber 'enterprises.iwakura:jean-snakeyaml:1.1.1'
     amber 'enterprises.iwakura:jean-jtoml:1.1.1'
+    amber 'enterprises.iwakura:cirno:1.0.1'
     amber 'dev.mayuna:mayus-library:3.1'
     amber 'dev.mayuna:mayus-json-utilities:2.1'
 
@@ -57,21 +60,6 @@ dependencies {
 
     // Guava
     amber 'com.google.guava:guava:33.4.8-jre'
-
-    // Database - Hibernate, SQLite, MySQL, PostgreSQL
-    amber 'org.postgresql:postgresql:42.7.6'
-    compileOnly platform("org.hibernate.orm:hibernate-platform:7.0.0.CR1")
-    amber "org.hibernate.orm:hibernate-core"
-    amber 'org.hibernate.orm:hibernate-processor:7.0.0.CR1'
-    annotationProcessor 'org.hibernate.orm:hibernate-processor:7.0.0.CR1'
-    amber "org.hibernate.orm:hibernate-hikaricp"
-    amber "jakarta.transaction:jakarta.transaction-api"
-    amber 'com.fasterxml.jackson.core:jackson-databind:2.15.3'
-    amber 'org.xerial:sqlite-jdbc:3.46.0.0'
-    amber 'com.mysql:mysql-connector-j:9.4.0'
-
-    // HikariCP
-    amber 'com.zaxxer:HikariCP:5.1.0'
 
     // SLF4J
     amber 'org.apache.logging.log4j:log4j-slf4j2-impl:2.23.1'
