@@ -41,39 +41,35 @@ public final class ModuleClassLoader extends URLClassLoader {
 
     @Override
     protected Class<?> loadClass(String name, boolean resolve) throws ClassNotFoundException {
-        synchronized (getClassLoadingLock(name)) {
-            Class<?> clazz = findLoadedClass(name);
-            if (clazz == null) {
-                // Delegate JDK/system classes to parent first
-                if (name.startsWith("java.") || name.startsWith("javax.") || name.startsWith("sun.") || name.startsWith("jdk.") || name.startsWith("kotlin.")) {
-                    clazz = getParent().loadClass(name);
-                } else {
-                    try {
-                        clazz = findClass(name); // try own URLs first
-                    } catch (ClassNotFoundException e) {
-                        // Try other module class loaders
-                        ClassLoader found = null;
-                        synchronized (otherClassLoaders) {
-                            for (ClassLoader otherClassLoader : otherClassLoaders) {
-                                if (otherClassLoader == this) continue;
-                                try {
-                                    clazz = otherClassLoader.loadClass(name);
-                                    found = otherClassLoader;
-                                    break;
-                                } catch (ClassNotFoundException ignored) {
-                                }
-                            }
-                        }
-                        if (found == null) {
-                            clazz = getParent().loadClass(name); // fallback to parent
-                        }
-                    }
+        // Delegate Kotlin stdlib classes to parent to avoid classloader conflicts
+        if (name.startsWith("kotlin.")) {
+            return getParent().loadClass(name);
+        }
+
+        // If the class is loaded by this class loader, e.g., it is module's class, return it
+        try {
+            Class<?> result = super.loadClass(name, resolve);
+
+            if (result.getClassLoader() == this) {
+                return result;
+            }
+        } catch (ClassNotFoundException ignored) {
+        }
+
+        // Load other module's class
+        synchronized (otherClassLoaders) {
+            for (ClassLoader otherClassLoader : otherClassLoaders) {
+                if (otherClassLoader == this) {
+                    continue;
+                }
+                try {
+                    return otherClassLoader.loadClass(name);
+                } catch (ClassNotFoundException ignored) {
                 }
             }
-            if (resolve) {
-                resolveClass(clazz);
-            }
-            return clazz;
         }
+
+        // Get class from ModularDiscordBot's class loader
+        return getParent().loadClass(name);
     }
 }
