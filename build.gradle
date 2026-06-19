@@ -29,13 +29,13 @@ repositories {
 dependencies {
     // JDA, Chewutils
     amber 'net.dv8tion:JDA:6.4.1'
-    amber 'pw.chew:jda-chewtils:2.1'
+    amber 'pw.chew:jda-chewtils:2.2.1'
 
     // Kokotlin
     amber 'org.jetbrains.kotlin:kotlin-reflect:2.2.21'
 
     // Personal libraries
-    implementation 'enterprises.iwakura:amber-core:1.0.11'
+    implementation 'enterprises.iwakura:amber-core:1.0.12'
     amber 'enterprises.iwakura:jda-interactables:2.2.0'
     amber 'enterprises.iwakura:ganyu:1.1.1'
     amber 'enterprises.iwakura:keqing-core:1.1.1'
