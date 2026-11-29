@@ -1,6 +1,7 @@
 package enterprises.iwakura.modularbot;
 
 import dev.mayuna.mayuslibrary.exceptionreporting.UncaughtExceptionReporter;
+import enterprises.iwakura.mitya.sigewine.MityaObjectAccessor;
 import enterprises.iwakura.modularbot.config.ModularBotConfig;
 import enterprises.iwakura.modularbot.managers.ModuleManager;
 import enterprises.iwakura.ganyu.Ganyu;
@@ -27,6 +28,12 @@ public final class ModularBot {
     private final ModularBotShardManager modularBotShardManager;
     private final ModularBotConfig config;
     private final ModuleManager moduleManager;
+
+    @Bean
+    private final MityaObjectAccessor<ModularBotConfig.Discord> discordConfig = new MityaObjectAccessor<>(ModularBotConfig.DISCORD_PACKAGE, ModularBotConfig.Discord.class);
+
+    @Bean
+    private final MityaObjectAccessor<ModularBotConfig.Modules> modulesConfig = new MityaObjectAccessor<>(ModularBotConfig.MODULES_PACKAGE, ModularBotConfig.Modules.class);
 
     private boolean running;
     private boolean stopping;
@@ -151,7 +158,7 @@ public final class ModularBot {
      * Loads modules
      */
     private void loadModules() {
-        if (!moduleManager.loadModules() && config.getModules().isCrashOnModuleLoadFailure()) {
+        if (!moduleManager.loadModules() && modulesConfig.get().isCrashOnModuleLoadFailure()) {
             log.warn("Some module failed to load and modules#crashOnModuleLoadFailure is enabled. Shutting down...");
             shutdown();
         }
@@ -161,7 +168,7 @@ public final class ModularBot {
      * Enables modules
      */
     private void enableModules() {
-        if (!moduleManager.enableModules() && config.getModules().isCrashOnModuleLoadFailure()) {
+        if (!moduleManager.enableModules() && modulesConfig.get().isCrashOnModuleLoadFailure()) {
             log.warn("Some module failed to enable and modules#isCrashOnModuleLoadFailure is enabled. Shutting down...");
             shutdown();
         }

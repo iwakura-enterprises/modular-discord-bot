@@ -2,6 +2,7 @@ package enterprises.iwakura.modularbot;
 
 import com.jagrosh.jdautilities.command.CommandClientBuilder;
 import enterprises.iwakura.jdainteractables.InteractableListener;
+import enterprises.iwakura.mitya.sigewine.MityaObjectAccessor;
 import enterprises.iwakura.modularbot.config.ModularBotConfig;
 import enterprises.iwakura.modularbot.managers.ModuleManager;
 import enterprises.iwakura.modularbot.objects.ModuleStatus;
@@ -25,13 +26,15 @@ public final class ModularBotShardManager {
 
     public static final int INVALID_SHARD_ID = -1;
 
-    private final ModularBotConfig modularBotConfig;
     private final ModuleManager moduleManager;
 
     private final Timer presenceActivityUpdaterTimer = new Timer();
     private @Getter CommandClientBuilder commandClientBuilder;
     private @Getter DefaultShardManagerBuilder shardManagerBuilder;
     private ShardManager shardManager;
+
+    @Bean
+    private final MityaObjectAccessor<ModularBotConfig.Discord> discordConfig = new MityaObjectAccessor<>(ModularBotConfig.DISCORD_PACKAGE, ModularBotConfig.Discord.class);
 
     private boolean connected = false;
     private int lastActivityIndex = 0;
@@ -40,7 +43,7 @@ public final class ModularBotShardManager {
      * Initializes ShardManager
      */
     public boolean init() {
-        var discordSettings = modularBotConfig.getDiscord();
+        var discordSettings = discordConfig.get();
 
         log.info("Creating CommandClientBuilder...");
         commandClientBuilder = new CommandClientBuilder()
@@ -144,7 +147,7 @@ public final class ModularBotShardManager {
      * Initializes Presence Activity Cycle
      */
     public void initPresenceActivityCycle() {
-        ModularBotConfig.Discord.PresenceActivityCycle presenceActivityCycle = modularBotConfig.getDiscord().getPresenceActivityCycle();
+        ModularBotConfig.Discord.PresenceActivityCycle presenceActivityCycle = discordConfig.get().getPresenceActivityCycle();
 
         if (!presenceActivityCycle.isEnabled()) {
             log.warn("Presence Activity Cycle is disabled, skipping.");

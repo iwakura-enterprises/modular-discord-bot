@@ -1,5 +1,6 @@
 package enterprises.iwakura.modularbot;
 
+import enterprises.iwakura.mitya.sigewine.MityaSigewineExtension;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -11,6 +12,8 @@ public final class ModularBotMain {
         log.info("Initializing Sigewine...");
         //noinspection deprecation
         var sigewine = ModularBot.getSigewine();
+        sigewine.addExtension(new MityaSigewineExtension());
+
         sigewine.scan(ModularBotMain.class);
         log.info("Sigewine initialized with {} beans", sigewine.getSingletonBeans().size());
 

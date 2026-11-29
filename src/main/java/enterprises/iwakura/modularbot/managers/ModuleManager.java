@@ -5,6 +5,7 @@ import com.jagrosh.jdautilities.command.CommandClientBuilder;
 import enterprises.iwakura.amber.Amber;
 import enterprises.iwakura.amber.BootstrapOptions;
 import enterprises.iwakura.ganyu.Ganyu;
+import enterprises.iwakura.mitya.sigewine.MityaObjectAccessor;
 import enterprises.iwakura.modularbot.config.ModularBotConfig;
 import enterprises.iwakura.modularbot.ModularBotConstants;
 import enterprises.iwakura.modularbot.amber.ModuleAmberLogger;
@@ -36,11 +37,13 @@ import java.util.zip.ZipFile;
 @RequiredArgsConstructor
 public final class ModuleManager {
 
-    private final ModularBotConfig modularBotConfig;
     private final Sigewine sigewine;
 
     private final List<ClassLoader> moduleClassLoaders = Collections.synchronizedList(new LinkedList<>());
     private final List<Module> modules = Collections.synchronizedList(new LinkedList<>());
+
+    @Bean
+    private final MityaObjectAccessor<ModularBotConfig.Modules> modulesConfig = new MityaObjectAccessor<>(ModularBotConfig.MODULES_PACKAGE, ModularBotConfig.Modules.class);
 
     /**
      * Returns list of loaded modules in memory.
@@ -76,7 +79,7 @@ public final class ModuleManager {
         }
 
         List<Path> loadedModuleDirectories = new ArrayList<>();
-        var directories = ListUtils.emptyIfNull(modularBotConfig.getModules().getModuleDirectories());
+        var directories = ListUtils.emptyIfNull(modulesConfig.get().getModuleDirectories());
 
         for (String directory : directories) {
             Path moduleDirectoryPath = Path.of(directory);
@@ -125,7 +128,7 @@ public final class ModuleManager {
 
             // Could not load module, error logged
             if (optionalModule.isEmpty()) {
-                if (modularBotConfig.getModules().isCrashOnModuleLoadFailure()) {
+                if (modulesConfig.get().isCrashOnModuleLoadFailure()) {
                     return false;
                 }
                 continue;
@@ -134,7 +137,7 @@ public final class ModuleManager {
             Module module = optionalModule.get();
 
             // Load the module
-            if (!loadModule(module) && modularBotConfig.getModules().isCrashOnModuleLoadFailure()) {
+            if (!loadModule(module) && modulesConfig.get().isCrashOnModuleLoadFailure()) {
                 return false;
             }
         }
@@ -160,10 +163,10 @@ public final class ModuleManager {
 
         try {
             var bootstrapOptions = BootstrapOptions.builder()
-                    .downloaderThreadCount(modularBotConfig.getModules().getAmberDownloaderThreads())
+                    .downloaderThreadCount(modulesConfig.get().getAmberDownloaderThreads())
                     .build();
 
-            if (modularBotConfig.getModules().isOverrideModuleDependenciesLibraryDirectory()) {
+            if (modulesConfig.get().isOverrideModuleDependenciesLibraryDirectory()) {
                 bootstrapOptions.setLibraryDirectoryOverride(Path.of("amber-lib", "modules", moduleFile.getFileName().toString()));
             }
 

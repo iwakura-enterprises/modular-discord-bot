@@ -1,0 +1,8 @@
+{
+  "moduleDirectories": [
+    "./modules"
+  ],
+  "amberDownloaderThreads": 64,
+  "overrideModuleDependenciesLibraryDirectory": true,
+  "crashOnModuleLoadFailure": true
+}
