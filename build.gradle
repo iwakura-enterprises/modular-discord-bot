@@ -1,3 +1,5 @@
+import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
+
 plugins {
     id 'java'
     id 'java-library'
@@ -7,7 +9,7 @@ plugins {
     id 'jacoco'
     id 'jacoco-report-aggregation'
     id "tech.medivh.plugin.publisher" version "1.2.3"
-    id 'enterprises.iwakura.amber' version '1.1.1'
+    id 'enterprises.iwakura.amber' version '1.2.0'
 }
 
 apply plugin: 'enterprises.iwakura.amber'
@@ -136,16 +138,26 @@ task publishCloseAndRelease() {
     dependsOn 'publishDeployment'
 }
 
-shadowJar {
+tasks.withType(ShadowJar).configureEach {
     archiveBaseName.set('modular-discord-bot')
+    archiveVersion.set(version)
+    destinationDirectory = file("$buildDir/libs")
 
     manifest {
         attributes 'Main-Class': 'enterprises.iwakura.modularbot.AmberMain'
     }
+}
 
-    archiveVersion.set(version)
+shadowJar {
     archiveClassifier.set('all')
-    destinationDirectory = file("$buildDir/libs")
+}
+
+components.java.withVariantsFromConfiguration(configurations.shadowRuntimeElements) {
+    skip()
+}
+
+publishing.publications.withType(MavenPublication).configureEach {
+    artifact tasks.named('amberJar')
 }
 
 task javadocJar(type: Jar) {
