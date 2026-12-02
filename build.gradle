@@ -15,7 +15,7 @@ plugins {
 apply plugin: 'enterprises.iwakura.amber'
 
 group 'enterprises.iwakura'
-version '3.6.0'
+version '3.6.1'
 
 repositories {
     mavenCentral()
