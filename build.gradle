@@ -37,7 +37,7 @@ dependencies {
     amber 'org.jetbrains.kotlin:kotlin-reflect:2.2.21'
 
     // Personal libraries
-    implementation 'enterprises.iwakura:amber-core:1.0.12'
+    implementation 'enterprises.iwakura:amber-core:1.0.13'
     amber 'enterprises.iwakura:jda-interactables:2.2.0'
     amber 'enterprises.iwakura:ganyu:1.1.1'
     amber 'enterprises.iwakura:keqing-core:1.1.1'
