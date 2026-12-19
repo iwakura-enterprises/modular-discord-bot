@@ -30,7 +30,6 @@ public class ModularBotConfig {
     public static final Path DEFAULT_CONFIGURATION_DIRECTORY = Path.of(".");
     public static final String DISCORD_PACKAGE = "discord";
     public static final String MODULES_PACKAGE = "modules";
-    private static final EnvironmentLayer ENVIRONMENT_LAYER = new EnvironmentLayer();
 
     private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
@@ -40,7 +39,7 @@ public class ModularBotConfig {
             List.of(
                 new ResourcesLayer("/config/discord"),
                 new FileLayer(DEFAULT_CONFIGURATION_DIRECTORY, "discord"),
-                ENVIRONMENT_LAYER
+                new EnvironmentLayer()
             ),
             List.of(new GsonClassSerializer(gson))
         );
@@ -50,7 +49,7 @@ public class ModularBotConfig {
             List.of(
                     new ResourcesLayer("/config/modules"),
                     new FileLayer(DEFAULT_CONFIGURATION_DIRECTORY, "modules"),
-                    ENVIRONMENT_LAYER
+                    new EnvironmentLayer()
             ),
             List.of(new GsonClassSerializer(gson))
         );
